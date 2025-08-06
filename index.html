@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nanang Ganteng - Asisten Penulis AI</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load React -->
+    <script src="https://unpkg.com/react@17/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js" crossorigin></script>
+    <!-- Load Babel to transpile JSX in the browser -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #111827; /* bg-gray-900 */
+        }
+        .prose {
+            color: #d1d5db; /* text-gray-300 */
+        }
+        .prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+            color: #ffffff;
+        }
+        .prose a {
+            color: #67e8f9; /* text-cyan-300 */
+        }
+        .prose strong {
+            color: #ffffff;
+        }
+        .prose blockquote {
+            color: #9ca3af; /* text-gray-400 */
+            border-left-color: #374151; /* border-gray-700 */
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // SVG Icons as React Components
+        const Bot = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>;
+        const Sparkles = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m12 3-1.9 1.9-1.1-3-1.9 1.9-3-1.1 1.9 1.9-3 1.1 1.9 3-1.1 1.9 1.9 1.9 1.1 3 1.9-1.9 3 1.1-1.9-1.9 3-1.1-1.9-3 1.1-1.9-1.9Z"/></svg>;
+        const BookOpen = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>;
+        const BrainCircuit = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 0 0 9 22a4 4 0 0 0 4-4 4 4 0 0 0-1.088-2.625 4 4 0 0 0 .556-6.588A4 4 0 0 0 18 9.896a3 3 0 1 0-6-4.896Z"/><path d="M12 13a2.5 2.5 0 0 0-2.5 2.5v0A2.5 2.5 0 0 0 12 18v0a2.5 2.5 0 0 0 2.5-2.5v0A2.5 2.5 0 0 0 12 13Z"/><path d="M12 13h.01"/><path d="M15 9.5v-1"/><path d="M9 9.5v-1"/><path d="m13.5 11.5-.5.5"/><path d="m10.5 11.5.5.5"/><path d="m13.5 14-.5-.5"/><path d="m10.5 14 .5-.5"/></svg>;
+        const Eraser = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21H7Z"/><path d="M22 21H7"/><path d="m5 12 5 5"/></svg>;
+        const FileText = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>;
+        const Drama = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 18.5a2.5 2.5 0 1 0 5 0"/><path d="M10 5.5a2.5 2.5 0 1 1 5 0"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4 12H2"/><path d="M22 12h-2"/><path d="M18 18.5a2.5 2.5 0 1 0 5 0"/><path d="M18 5.5a2.5 2.5 0 1 1 5 0"/><path d="M6 18.5a2.5 2.5 0 1 0 5 0"/><path d="M6 5.5a2.5 2.5 0 1 1 5 0"/></svg>;
+        const Rocket = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.3.09-3.21"/><path d="m12 15-3-3a9 9 0 0 1 3-13.5 9 9 0 0 1 13.5 3c-4.36 4.36-9.5 7.5-13.5 3Z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>;
+        const Ghost = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z"/></svg>;
+        const Heart = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>;
+        const Microscope = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14v2"/><path d="M9 5a3 3 0 0 1 3-3v3"/><path d="m12 6-1.5 1.5"/><path d="M14 4h2"/><path d="M14 8h2"/></svg>;
+        const Lightbulb = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>;
+        const BookText = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h6"/><path d="M8 11h8"/></svg>;
+        const UserCheck = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>;
+        const X = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>;
+        const Users = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>;
+        const Wand2 = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72Z"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></svg>;
+        const Volume2 = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>;
+        const Target = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>;
+
+        const { useState, useEffect, useCallback, useRef } = React;
+
+        // Helper function for API calls with exponential backoff
+        const fetchWithBackoff = async (url, options, retries = 5, delay = 1000) => {
+            for (let i = 0; i < retries; i++) {
+                try {
+                const response = await fetch(url, options);
+                if (response.ok) {
+                    return response.json();
+                }
+                if (response.status >= 400 && response.status < 500) {
+                    const errorData = await response.json();
+                    console.error("Client Error:", errorData);
+                    throw new Error(`Error dari API: ${errorData.error?.message || response.statusText}`);
+                }
+                console.warn(`Attempt ${i + 1} failed. Retrying in ${delay / 1000}s...`);
+                } catch (error) {
+                if (i === retries - 1) throw error;
+                }
+                await new Promise(res => setTimeout(res, delay * Math.pow(2, i)));
+            }
+            throw new Error("Gagal menghubungi API setelah beberapa kali percobaan.");
+        };
+
+        // Modal Component
+        const Modal = ({ isOpen, onClose, title, children }) => {
+            if (!isOpen) return null;
+
+            return (
+                <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                <div className="bg-gray-800 border border-gray-700 rounded-lg shadow-2xl w-full max-w-2xl max-h-[80vh] flex flex-col">
+                    <header className="flex items-center justify-between p-4 border-b border-gray-700">
+                    <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                        <Sparkles />
+                        {title}
+                    </h2>
+                    <button onClick={onClose} className="p-1 rounded-full text-gray-400 hover:bg-gray-700 hover:text-white transition-colors">
+                        <X />
+                    </button>
+                    </header>
+                    <main className="p-6 overflow-y-auto">
+                    <div className="prose prose-invert prose-p:text-gray-300 prose-headings:text-white whitespace-pre-wrap">
+                        {children}
+                    </div>
+                    </main>
+                </div>
+                </div>
+            );
+        };
+
+        // Main App Component
+        function App() {
+            const [editorContent, setEditorContent] = useState("Ketik di sini untuk memulai, atau minta Nanang membuatkan draf dari garis besar cerita Anda...");
+            const [styleProfile, setStyleProfile] = useState("Contoh: Saya suka menggunakan kalimat-kalimat pendek dan lugas. Deskripsi saya cenderung fokus pada detail visual dan suasana yang mencekam. Dialog antar karakter seringkali singkat namun penuh makna tersirat.");
+            const [outline, setOutline] = useState("Contoh:\nBab 1: Seorang detektif menemukan sebuah jam saku aneh di TKP pembunuhan.\nBab 2: Jam saku tersebut ternyata bisa memutar kembali waktu selama 60 detik, namun dengan konsekuensi yang tak terduga.");
+            const [selectedGenres, setSelectedGenres] = useState(["Misteri/Thriller"]);
+            const [isLoading, setIsLoading] = useState(false);
+            const [loadingMessage, setLoadingMessage] = useState("Nanang sedang berpikir...");
+            
+            const [selectionData, setSelectionData] = useState(null);
+            const editorRef = useRef(null);
+            const commandPaletteRef = useRef(null);
+
+            const [chatHistory, setChatHistory] = useState([]);
+            
+            const [isModalOpen, setIsModalOpen] = useState(false);
+            const [modalTitle, setModalTitle] = useState("");
+            const [modalContent, setModalContent] = useState("");
+
+            const [activeTab, setActiveTab] = useState('penulisan');
+            const [characterIdea, setCharacterIdea] = useState("Detektif tua yang lelah dengan kasus terakhirnya.");
+            const [wordCount, setWordCount] = useState(0);
+
+            useEffect(() => {
+                const words = editorContent.trim().split(/\s+/).filter(Boolean);
+                setWordCount(words.length);
+            }, [editorContent]);
+
+
+            const GENRES = {
+                "Misteri/Thriller": { icon: <Drama />, color: "text-purple-400" },
+                "Fiksi Ilmiah": { icon: <Rocket />, color: "text-sky-400" },
+                "Horor": { icon: <Ghost />, color: "text-red-500" },
+                "Roman": { icon: <Heart />, color: "text-pink-400" },
+                "Fantasi": { icon: <Sparkles />, color: "text-amber-400" },
+                "Umum": { icon: <BookOpen />, color: "text-gray-400" },
+            };
+
+            const handleGenreToggle = (genreName) => {
+                setSelectedGenres(prev => {
+                if (prev.includes(genreName)) {
+                    if (prev.length === 1) return prev;
+                    return prev.filter(g => g !== genreName);
+                } else {
+                    return [...prev, genreName];
+                }
+                });
+            };
+
+            const constructBasePrompt = () => {
+                const genreText = selectedGenres.length > 0 ? selectedGenres.join(', ') : 'Umum';
+                return `Anda adalah "Nanang Ganteng", seorang asisten penulis AI yang cerdas dan kolaboratif. Misi utama Anda adalah membantu pengguna menulis cerita dengan meniru gaya tulisan mereka secara sempurna.
+            
+GAYA TULISAN PENGGUNA (DNA PENULIS):
+---
+${styleProfile}
+---
+
+GENRE CERITA SAAT INI: ${genreText}.
+Anda harus memadukan elemen-elemen dari semua genre ini secara harmonis. Selalu sesuaikan output Anda dengan kaidah dan nuansa dari kombinasi genre ini.
+`;
+            };
+
+            const callGeminiAPI = useCallback(async (actionPrompt, contextText = "", loadingMsg = "Nanang sedang merangkai kata...") => {
+                setIsLoading(true);
+                setLoadingMessage(loadingMsg);
+
+                const fullPrompt = `${constructBasePrompt()}\nKONTEKS CERITA SAAT INI:\n---\n${editorContent.substring(0, 4000)}...\n---\n\nINSTRUKSI SPESIFIK:\n${actionPrompt}\n\nTEKS KONTEKS TAMBAHAN (jika ada):\n---\n${contextText}\n---`;
+                
+                const newHistory = [...chatHistory, { role: "user", parts: [{ text: fullPrompt }] }];
+
+                const payload = {
+                contents: newHistory,
+                generationConfig: {
+                    temperature: 0.75,
+                    topP: 0.95,
+                    topK: 40,
+                }
+                };
+                
+                const apiKey = "AIzaSyBv2ugax_kr18WcECtMHCAtdBFysnqWH7c"; // API Key has been embedded.
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                try {
+                const result = await fetchWithBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                });
+
+                if (result.candidates && result.candidates.length > 0 && result.candidates[0].content.parts.length > 0) {
+                    const generatedText = result.candidates[0].content.parts[0].text;
+                    setChatHistory([...newHistory, { role: "model", parts: [{ text: generatedText }] }]);
+                    return generatedText;
+                } else {
+                    throw new Error("Respons dari API tidak valid atau kosong.");
+                }
+                } catch (error) {
+                console.error("Error calling Gemini API:", error);
+                setModalTitle("Terjadi Kesalahan");
+                setModalContent(error.message);
+                setIsModalOpen(true);
+                return null;
+                } finally {
+                setIsLoading(false);
+                setSelectionData(null);
+                }
+            }, [styleProfile, selectedGenres, chatHistory, editorContent]);
+
+            const handleGenerateDraft = async () => {
+                const prompt = `Buatkan draf awal untuk sebuah cerita berdasarkan garis besar berikut:\n\n${outline}\n\nPastikan draf ini ditulis dengan gaya yang telah ditentukan dan sesuai dengan genre yang dipilih. Mulailah dengan menarik.`;
+                const draft = await callGeminiAPI(prompt, "", "Membuat draf bab...");
+                if (draft) {
+                setEditorContent(draft);
+                }
+            };
+
+            const handleResetMemory = () => {
+                if (window.confirm("Apakah Anda yakin ingin mereset memori proyek? Ini akan menghapus isi editor dan riwayat interaksi.")) {
+                setEditorContent("Memori telah direset. Silakan mulai proyek baru.");
+                setChatHistory([]);
+                }
+            };
+            
+            const handleEditorMouseUp = () => {
+                const editor = editorRef.current;
+                if (!editor || isLoading) return;
+
+                const selection = window.getSelection();
+                if (selection && selection.toString().trim().length > 5) {
+                const range = selection.getRangeAt(0);
+                const rect = range.getBoundingClientRect();
+                const editorRect = editor.getBoundingClientRect();
+                
+                setSelectionData({
+                    text: selection.toString(),
+                    start: editor.selectionStart,
+                    end: editor.selectionEnd,
+                    top: rect.bottom - editorRect.top + editor.scrollTop + 5,
+                    left: rect.left - editorRect.left + editor.scrollLeft + (rect.width / 2),
+                });
+                } else {
+                setSelectionData(null);
+                }
+            };
+            
+            useEffect(() => {
+                const handleClickOutside = (event) => {
+                if (commandPaletteRef.current && !commandPaletteRef.current.contains(event.target)) {
+                    setSelectionData(null);
+                }
+                };
+                document.addEventListener("mousedown", handleClickOutside);
+                return () => {
+                document.removeEventListener("mousedown", handleClickOutside);
+                };
+            }, []);
+
+            const applyModification = (modification) => {
+                if (modification && selectionData) {
+                const { start, end } = selectionData;
+                const newContent = editorContent.substring(0, start) + modification + editorContent.substring(end);
+                setEditorContent(newContent);
+                }
+            };
+
+            const handleDetailkan = async () => {
+                const prompt = `Ambil teks yang dipilih dan tulis ulang dengan lebih detail. Fokus pada deskripsi sensorik (pemandangan, suara, bau, rasa, sentuhan) dan bangun atmosfer yang sesuai dengan genre yang dipilih. Jangan mengubah plot, hanya perdalam narasinya.`;
+                const result = await callGeminiAPI(prompt, selectionData.text, "Memperkaya detail...");
+                applyModification(result);
+            };
+            
+            const handleKuatkanDialog = async () => {
+                const prompt = `Analisis dialog yang dipilih. Tulis ulang untuk membuatnya lebih kuat, alami, dan berkarakter. Tambahkan subteks jika perlu, perbaiki alurnya, dan pastikan setiap kalimat sesuai dengan kepribadian karakter dalam genre yang dipilih.`;
+                const result = await callGeminiAPI(prompt, selectionData.text, "Mempertajam dialog...");
+                applyModification(result);
+            };
+
+            const handleKembangkan = async (targetWords) => {
+                const prompt = `Ambil teks yang dipilih dan kembangkan menjadi sekitar ${targetWords} kata. Lakukan ini dengan cara memperdalam deskripsi, menambahkan refleksi batin karakter, atau memasukkan interaksi kecil yang relevan. Jangan hanya menambahkan kalimat pengisi yang tidak perlu.`;
+                const result = await callGeminiAPI(prompt, selectionData.text, `Mengembangkan teks...`);
+                applyModification(result);
+            };
+
+            const handleShowDontTell = async () => {
+                const prompt = `Teks yang dipilih ini adalah contoh "telling". Tulis ulang menjadi "showing" dengan cara mendeskripsikan aksi, bahasa tubuh, dan detail sensorik untuk menyampaikan emosi atau informasi secara tidak langsung.`;
+                const result = await callGeminiAPI(prompt, selectionData.text, "Mengubah 'Tell' menjadi 'Show'...");
+                applyModification(result);
+            };
+
+            const handleGenerateCharacterProfile = async () => {
+                const prompt = `Berdasarkan ide dasar karakter ini: "${characterIdea}", buatkan sebuah profil karakter yang detail. Sertakan: Nama, Latar Belakang, Motivasi Utama, Konflik Internal, Ketakutan Terbesar, dan 2-3 Kebiasaan Unik.`;
+                const profile = await callGeminiAPI(prompt, "", "Membuat profil karakter...");
+                if (profile) {
+                setModalTitle("Profil Karakter");
+                setModalContent(profile);
+                setIsModalOpen(true);
+                }
+            };
+
+            const handleGeneratePlotTwist = async () => {
+                const prompt = `Berdasarkan cerita sejauh ini, berikan 3 ide plot twist atau kelanjutan cerita yang mengejutkan dan tidak terduga. Pastikan ide-ide ini sesuai dengan genre yang telah ditetapkan.`;
+                const ideas = await callGeminiAPI(prompt, "", "Mencari ide cerita...");
+                if (ideas) {
+                setModalTitle("Ide Cerita & Plot Twist");
+                setModalContent(ideas);
+                setIsModalOpen(true);
+                }
+            };
+
+            const handleReadAloud = () => {
+                if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(editorContent);
+                utterance.lang = 'id-ID';
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(utterance);
+                } else {
+                alert("Maaf, browser Anda tidak mendukung fitur Baca Keras.");
+                }
+            };
+
+            return (
+                <div className="bg-gray-900 text-gray-200 font-sans flex h-screen">
+                <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} title={modalTitle}>
+                    {modalContent}
+                </Modal>
+
+                <aside className="w-1/3 max-w-sm h-full bg-gray-900/80 backdrop-blur-sm border-r border-gray-700/50 p-6 flex flex-col">
+                    <div className="flex items-center space-x-3 mb-4">
+                    <Bot />
+                    <div>
+                        <h1 className="text-2xl font-bold text-white">Nanang Ganteng</h1>
+                        <p className="text-sm text-cyan-400/80">Asisten Penulis AI Anda</p>
+                    </div>
+                    </div>
+
+                    <div className="flex border-b border-gray-700 mb-4">
+                    <button onClick={() => setActiveTab('penulisan')} className={`px-4 py-2 text-sm font-medium ${activeTab === 'penulisan' ? 'border-b-2 border-cyan-400 text-white' : 'text-gray-400 hover:text-white'}`}>Penulisan</button>
+                    <button onClick={() => setActiveTab('pengembangan')} className={`px-4 py-2 text-sm font-medium ${activeTab === 'pengembangan' ? 'border-b-2 border-cyan-400 text-white' : 'text-gray-400 hover:text-white'}`}>Pengembangan</button>
+                    </div>
+
+                    <div className="space-y-6 flex-grow overflow-y-auto pr-2">
+                    {activeTab === 'penulisan' && (
+                        <>
+                        <div className="space-y-2">
+                            <label className="flex items-center space-x-2 text-lg font-semibold text-white"><BrainCircuit /><span>DNA Penulis</span></label>
+                            <textarea value={styleProfile} onChange={(e) => setStyleProfile(e.target.value)} className="w-full h-24 p-3 bg-gray-800/70 border border-gray-700 rounded-lg text-sm focus:ring-2 focus:ring-amber-500" />
+                        </div>
+
+                        <div className="space-y-2">
+                            <label className="flex items-center space-x-2 text-lg font-semibold text-white"><FileText /><span>Garis Besar Cerita</span></label>
+                            <textarea value={outline} onChange={(e) => setOutline(e.target.value)} className="w-full h-28 p-3 bg-gray-800/70 border border-gray-700 rounded-lg text-sm focus:ring-2 focus:ring-sky-500" />
+                        </div>
+
+                        <div className="space-y-3">
+                            <label className="flex items-center space-x-2 text-lg font-semibold text-white"><BookOpen /><span>Pilih Genre</span></label>
+                            <div className="grid grid-cols-2 gap-2">
+                            {Object.entries(GENRES).map(([name, { icon, color }]) => (
+                                <button key={name} onClick={() => handleGenreToggle(name)} className={`flex items-center space-x-2 p-2 rounded-lg text-sm transition-all ${selectedGenres.includes(name) ? 'bg-cyan-500/20 text-white ring-2 ring-cyan-500' : 'bg-gray-800/70 hover:bg-gray-700/80'}`}>
+                                <span className={color}>{icon}</span><span>{name}</span>
+                                </button>
+                            ))}
+                            </div>
+                        </div>
+                        </>
+                    )}
+
+                    {activeTab === 'pengembangan' && (
+                        <>
+                        <div className="space-y-2">
+                            <label className="flex items-center space-x-2 text-lg font-semibold text-white"><Users /><span>Generator Profil Karakter</span></label>
+                            <textarea value={characterIdea} onChange={(e) => setCharacterIdea(e.target.value)} className="w-full h-20 p-3 bg-gray-800/70 border border-gray-700 rounded-lg text-sm focus:ring-2 focus:ring-green-500" placeholder="Ide dasar karakter..."/>
+                            <button onClick={handleGenerateCharacterProfile} disabled={isLoading} className="w-full flex items-center justify-center space-x-2 p-2 rounded-lg text-sm bg-green-600/80 hover:bg-green-500 disabled:opacity-50">
+                            <Wand2 /><span>Buat Profil</span>
+                            </button>
+                        </div>
+
+                        <div className="space-y-2">
+                            <label className="flex items-center space-x-2 text-lg font-semibold text-white"><Lightbulb /><span>Generator Ide Cerita</span></label>
+                            <p className="text-xs text-gray-400">Minta Nanang memberikan ide plot twist atau kelanjutan cerita berdasarkan naskah Anda saat ini.</p>
+                            <button onClick={handleGeneratePlotTwist} disabled={isLoading || editorContent.length < 50} className="w-full flex items-center justify-center space-x-2 p-2 rounded-lg text-sm bg-amber-600/80 hover:bg-amber-500 disabled:opacity-50">
+                            <Sparkles /><span>Minta Ide Cerita</span>
+                            </button>
+                        </div>
+                        </>
+                    )}
+                    </div>
+
+                    <div className="space-y-3 pt-4 mt-auto border-t border-gray-700/50">
+                    <button onClick={handleGenerateDraft} disabled={isLoading} className="w-full flex items-center justify-center p-3 bg-cyan-600 text-white font-bold rounded-lg hover:bg-cyan-500 transition-all disabled:bg-gray-600">
+                        <Sparkles />
+                        Buatkan Draf Bab
+                    </button>
+                    <button onClick={handleResetMemory} disabled={isLoading} className="w-full flex items-center justify-center p-3 bg-red-600/80 text-white font-bold rounded-lg hover:bg-red-500 transition-all disabled:bg-gray-600">
+                        <Eraser />
+                        Reset Memori Proyek
+                    </button>
+                    </div>
+                </aside>
+
+                <main className="w-2/3 flex-grow p-6 flex flex-col relative">
+                    {isLoading && (
+                    <div className="absolute inset-0 bg-gray-900/70 backdrop-blur-sm flex flex-col items-center justify-center z-20">
+                        <div className="flex items-center space-x-3 p-4 bg-gray-800 rounded-lg shadow-lg">
+                            <Bot className="animate-pulse" />
+                            <span className="text-lg text-white font-medium">{loadingMessage}</span>
+                        </div>
+                    </div>
+                    )}
+                    <div className="relative flex-grow h-full flex flex-col">
+                    <textarea
+                        ref={editorRef}
+                        value={editorContent}
+                        onChange={(e) => setEditorContent(e.target.value)}
+                        onMouseUp={handleEditorMouseUp}
+                        className="w-full flex-grow p-8 bg-gray-800/50 rounded-t-lg border-t border-x border-gray-700/50 text-lg leading-relaxed resize-none focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                        placeholder="Mulai menulis..."
+                    />
+                    <div className="bg-gray-800/50 border-b border-x border-gray-700/50 rounded-b-lg p-2 flex justify-between items-center text-sm">
+                        <span className="text-gray-400">Jumlah Kata: {wordCount}</span>
+                        <button onClick={handleReadAloud} className="text-gray-400 hover:text-cyan-400 flex items-center space-x-1">
+                        <Volume2 />
+                        <span>Baca Keras</span>
+                        </button>
+                    </div>
+                    {selectionData && (
+                        <div
+                        ref={commandPaletteRef}
+                        className="absolute bg-gray-900 border border-gray-700 rounded-lg shadow-2xl p-2 z-10 flex flex-col space-y-1"
+                        style={{ top: `${selectionData.top}px`, left: `${selectionData.left}px`, transform: 'translateX(-50%)' }}
+                        >
+                        <div className="text-xs text-cyan-400 px-2 py-1 border-b border-gray-700">Perintah Cepat:</div>
+                        <button onClick={handleDetailkan} className="text-left text-sm w-full px-2 py-1 hover:bg-cyan-500/20 rounded flex items-center space-x-2"><Microscope /><span>Detailkan Cerita</span></button>
+                        <button onClick={handleKuatkanDialog} className="text-left text-sm w-full px-2 py-1 hover:bg-cyan-500/20 rounded flex items-center space-x-2"><Drama /><span>Kuatkan Dialog</span></button>
+                        <button onClick={handleShowDontTell} className="text-left text-sm w-full px-2 py-1 hover:bg-cyan-500/20 rounded flex items-center space-x-2"><Target /><span>Show, Don't Tell</span></button>
+                        <div className="text-xs text-gray-400 px-2 pt-1 border-t border-gray-700">Kembangkan jadi:</div>
+                        <div className="flex space-x-1">
+                            <button onClick={() => handleKembangkan(selectionData.text.length + 100)} className="text-xs w-full px-2 py-1 hover:bg-cyan-500/20 rounded">+100 kata</button>
+                            <button onClick={() => handleKembangkan(selectionData.text.length + 300)} className="text-xs w-full px-2 py-1 hover:bg-cyan-500/20 rounded">+300 kata</button>
+                        </div>
+                        </div>
+                    )}
+                    </div>
+                </main>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
